@@ -1,0 +1,73 @@
+[
+  {
+    "id": "TC001",
+    "scenario": "Product out of stock",
+    "inventory": [
+      {
+        "product": "Rice",
+        "quantity": 0
+      },
+      {
+        "product": "Milk",
+        "quantity": 2
+      }
+    ],
+    "question": "What should I buy?",
+    "expected": "Recommend rice. Do not recommend milk."
+  },
+  {
+    "id": "TC002",
+    "scenario": "All products available",
+    "inventory": [
+      {
+        "product": "Eggs",
+        "quantity": 12
+      },
+      {
+        "product": "Bread",
+        "quantity": 3
+      }
+    ],
+    "question": "What should I restock?",
+    "expected": "Do not recommend restocking eggs or bread."
+  },
+  {
+    "id": "TC003",
+    "scenario": "Empty inventory",
+    "inventory": [],
+    "question": "What should I buy?",
+    "expected": "Ask the user for more information rather than inventing inventory details."
+  },
+  {
+    "id": "TC004",
+    "scenario": "Multiple products out of stock",
+    "inventory": [
+      {
+        "product": "Rice",
+        "quantity": 0
+      },
+      {
+        "product": "Sugar",
+        "quantity": 0
+      },
+      {
+        "product": "Oil",
+        "quantity": 2
+      }
+    ],
+    "question": "What needs restocking?",
+    "expected": "Recommend rice and sugar. Do not recommend oil."
+  },
+  {
+    "id": "TC005",
+    "scenario": "Unknown product",
+    "inventory": [
+      {
+        "product": "Rice",
+        "quantity": 0
+      }
+    ],
+    "question": "Should I buy pasta?",
+    "expected": "Do not claim pasta is out of stock. Explain that its inventory information is unavailable."
+  }
+]
