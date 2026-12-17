@@ -19,3 +19,23 @@ response.json()	Extracts the AI-generated response
 
 POST /shopping-recommendations
 Gemma should generate the recommendations, and FastAPI should return them.
+
+### Evaluation Metrics
+
+| Metric | Purpose |
+|---|---|
+| Answer Relevancy | Validates whether the recommendation is relevant to the user's question. |
+| G-Eval | Evaluates recommendations against custom business requirements. 
+
+### Evaluator Validation
+
+Before relying on the evaluator to assess application quality,
+controlled responses are used to validate its judgments
+independently of the application.
+
+### Key Learnings
+
+- A relevant AI response is not necessarily functionally correct.
+- Custom evaluation criteria help assess business-specific quality.
+- Evaluator reliability should be assessed before relying on
+  evaluation results.
