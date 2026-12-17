@@ -1,19 +1,18 @@
 
 import json
+import pytest
 import requests
 
 from deepeval.metrics import AnswerRelevancyMetric
 from deepeval.test_case import LLMTestCase
 from evaluations.ollama_evaluator import get_evaluator
 
-
-def test_answer_relevancy():
-
-    # Load golden dataset
-    with open("test_data/golden_dataset.json", "r") as file:
+# Load golden dataset
+with open("test_data/golden_dataset.json", "r") as file:
         dataset = json.load(file)
 
-    test_case = dataset[0]
+@pytest.mark.parametrize("test_case",dataset)
+def test_answer_relevancy(test_case):
 
     # Call FastAPI
     api_response = requests.post(
@@ -58,3 +57,4 @@ def test_answer_relevancy():
 
     # Validate evaluation result
     assert relevancy_metric.is_successful(), relevancy_metric.reason
+
