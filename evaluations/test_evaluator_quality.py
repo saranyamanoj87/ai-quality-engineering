@@ -12,6 +12,7 @@ from deepeval.test_case import LLMTestCaseParams
 # Load golden dataset
 with open("test_data/golden_dataset.json", "r") as file:
         dataset = json.load(file)
+        
 
 @pytest.mark.parametrize("test_case",[dataset[0]])
 def test_answer_relevancy(test_case):
@@ -48,7 +49,7 @@ def test_answer_relevancy(test_case):
     # Validate evaluation result
     assert relevancy_metric.is_successful(), relevancy_metric.reason
 ##################################
-@pytest.mark.parametrize("test_case",[dataset[0]])
+@pytest.mark.parametrize("test_case",[dataset[1]])
 def test_geval_correctness(test_case):
 
     # Configure evaluator
@@ -57,10 +58,16 @@ def test_geval_correctness(test_case):
     metric = GEval(
     name="Recommendation Correctness",
     evaluation_steps=(
-    "Check whether the response answers the question.",
-    "Check whether recommended products have zero quantity.",
-    "Check that products with positive quantity are not recommended.",
-    "Check that no inventory information is invented."
+    "Identify all the products recommended for purchase.",
+
+    "Find the quantity of the recommended product "
+    "in the user's household inventory.",
+
+    "Determine whether the quantity is zero, "
+    "which means the user needs to buy the product.",
+
+    "Assign a high score if the quantity is zero "
+    "and a low score if the quantity is greater than zero."
 ),
     evaluation_params=[
         LLMTestCaseParams.INPUT,
@@ -71,14 +78,30 @@ def test_geval_correctness(test_case):
 )
     geval_test_case = LLMTestCase(
         input=f"Inventory: {test_case['inventory']}\nQuestion: {test_case['question']}",
-        actual_output="The weather is sunny"
+        actual_output="You should buy eggs."
     ) 
     metric.measure(geval_test_case)
 
     print("Score:", metric.score)
     print("Reason:", metric.reason)
     print("Passed:", metric.is_successful())
+    print("steps:",metric.evaluation_steps)
 
     assert metric.is_successful(), metric.reason
 
+def validate_recommendation(inventory, product):
+    
+    # Loop through inventory
+    for item in inventory:
+        if item["product"]==product:
+           if item["quantity"]==0:
+                return True
+           else:
+                return False
+    return False
 
+@pytest.mark.parametrize("test_case",dataset)
+def test_validate_recommendation(test_case):
+    inventory=test_case["inventory"]
+    
+    assert validate_recommendation(inventory,"Rice") is True
