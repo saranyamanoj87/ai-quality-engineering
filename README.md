@@ -39,3 +39,22 @@ independently of the application.
 - Custom evaluation criteria help assess business-specific quality.
 - Evaluator reliability should be assessed before relying on
   evaluation results.
+
+### Evaluator Reliability - Initial Findings
+
+During controlled G-Eval testing, the evaluator produced
+incorrect judgments against the inventory business rule.
+
+- False positive: An in-stock product recommendation
+  received a score of 1.0.
+- False negative: An out-of-stock product recommendation
+  received a score of 0.0.
+
+The evaluator appeared to interpret household inventory
+as product availability for purchase.
+
+Further investigation:
+- Improve business context in evaluation criteria.
+- Provide explicit evaluation steps.
+- Compare evaluator judgments against expected results.
+- Assess evaluator model limitations.
